@@ -58,6 +58,32 @@ set TESSERACT_OK=1
 for /f "tokens=*" %%i in ('tesseract --version 2^>^&1') do set TESS_VER=%%i
 echo [OK] %TESS_VER%
 
+:: --- Config .env (token GitHub) ---
+echo [..] Configuration .env...
+if exist "%~dp0.env" (
+    echo [OK] .env deja present.
+) else (
+    copy "%~dp0.env.example" "%~dp0.env" >nul 2>&1
+    echo [OK] .env cree depuis .env.example
+)
+
+:: --- Verif token ---
+set HAS_TOKEN=
+if defined GITHUB_TOKEN set HAS_TOKEN=1
+findstr /c:"GITHUB_TOKEN=" "%~dp0.env" >nul 2>&1
+if not errorlevel 1 (
+    for /f "tokens=1,* delims==" %%a in ('findstr /c:"GITHUB_TOKEN=" "%~dp0.env"') do (
+        if not "%%b"=="" if not "%%b"=="ghp_xxx_mettre_ici" set HAS_TOKEN=1
+    )
+)
+if defined HAS_TOKEN (
+    echo [OK] GITHUB_TOKEN configure.
+) else (
+    echo [!] GITHUB_TOKEN non configure.
+    echo     Edite le fichier .env et mets GITHUB_TOKEN=ghp_TON_TOKEN
+    echo     ^(https://github.com/settings/tokens, scope 'repo'^)
+)
+
 :: --- Test final ---
 echo [..] Test du client...
 python "%~dp0client.py" --mode auto --server eu1
