@@ -1,40 +1,43 @@
-# WoSB Marché
+# ⚓ WoSB Marché — Prix World of Sea Battle
 
-Site web de marché pour **World of Sea Battle (WoSB)**, connecté à une API qui reçoit/envoie les données du jeu.
+Application web gratuite pour suivre les prix du marché de **World of Sea Battle** :
+- 🟢 **Prix en direct** depuis l'API communautaire (WoSB Planner), mise à jour quotidienne
+- 🛒 **Table du marché** : 29 marchandises × 16 ports, tri par colonne, recherche, moins/plus cher surlignés
+- 🧭 **Meilleures routes** : combo Achat → Vente classé par profit / kg de soute
+- ⚓ **Par port** : meilleures affaires à acheter / à vendre + saturation
+- 🇪🇺/🇺🇸 Deux serveurs (EU1 / NA1)
+- 📸 **Mode hors ligne** : une copie des prix est intégrée dans le fichier si l'API est bloquée (CORS)
 
-## Structure
+C'est 100 % statique (un seul fichier `index.html`) : aucun serveur nécessaire.
 
-```
-/
-├── index.html          # Page du marché
-├── css/style.css       # Style
-├── js/app.js           # Logique frontend (appelle l'API)
-└── api/
-    ├── server.js       # API REST (Node.js + Express)
-    └── data.json       # Données du jeu (joueurs, navires, objets)
-```
+---
 
-## API
+## 🚀 Hébergement GRATUIT (au choix)
 
-- `GET  /api/game-data` — données complètes du jeu
-- `GET  /api/market` — liste des offres du marché
-- `POST /api/market` — publier une offre
-- `POST /api/game-data` — le jeu envoie ses données ici
+### Option 1 — Netlify (la plus simple, 2 minutes)
+1. Va sur https://www.netlify.com et crée un compte gratuit
+2. Fais glisser le dossier (ou `index.html`) sur https://app.netlify.com/drop
+3. Ton site est en ligne immédiatement : `https://ton-site.netlify.app` ✨
 
-### Exemple (le jeu envoie des données)
+### Option 2 — GitHub Pages (gratuit, avec dépôt)
+1. Crée un dépôt GitHub, ex. `wosb-marche`
+2. Upload `index.html` (+ ce README) dans le dépôt
+3. Settings → Pages → branche `main`, dossier `/ (root)` → Save
+4. Site servi sur `https://ton-pseudo.github.io/wosb-marche/`
 
-```bash
-curl -X POST http://localhost:3000/api/game-data \
-  -H "Content-Type: application/json" \
-  -d '{"players": 42, "ships": 120, "event": "Guerre des Flottes"}'
-```
+### Option 3 — Cloudflare Pages
+1. https://pages.cloudflare.com → "Upload" → glisse `index.html`
+2. Déployé sur `https://ton-projet.pages.dev`
 
-## Lancer
+> 💡 Aucun de ces services ne nécessite de carte bancaire. Le fichier fait ~30 Ko.
 
-```bash
-cd api
-npm install express cors
-node server.js
-```
+---
 
-Le site est servi sur http://localhost:3000
+## 🔌 Source des données
+API publique fournie par la communauté **WoSB Planner** (wosbplanner.com) :
+`https://wosbplanner.com/mercado-api.php?action=prices&server=eu1` (ou `na1`).
+Les prix sont soumis par les joueurs avec captures d'écran du marché, mis à jour chaque jour.
+
+## 🧪 Développement local
+Double-clique sur `index.html` — ça marche directement dans le navigateur.
+(En local, l'API peut être bloquée par CORS : l'app bascule automatiquement sur la copie intégrée, ou sur un proxy CORS public.)
