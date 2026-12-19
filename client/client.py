@@ -16,6 +16,24 @@ Usage:
 import requests, os, sys, time, json, base64, argparse, re
 from datetime import datetime, timezone
 
+# ========================================
+# Charger .env (si present) AVANT tout
+# ========================================
+def load_dotenv(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")):
+    """Lit un .env simple KEY=VALUE et le pousse dans os.environ (sans ecraser)."""
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, _, v = line.partition("=")
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            os.environ.setdefault(k, v)
+
+load_dotenv()
+
 try:
     import pytesseract
     from PIL import Image, ImageEnhance, ImageFilter
@@ -35,6 +53,9 @@ if HAS_OCR:
 # CONFIG
 # ========================================
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "3NhRhEh0GEpByydDCUjFiHNXgGQ")
+if not GITHUB_TOKEN or GITHUB_TOKEN == "ghp_xxx_mettre_ici":
+    print("[!] GITHUB_TOKEN manquant. Copie .env.example -> .env et remplis le token.")
+    print("    (https://github.com/settings/tokens, scope 'repo')")
 GITHUB_REPO = "EmpireDesPirates/wosb-marche"
 HEADERS_GH = {
     "Authorization": "Bearer " + GITHUB_TOKEN,
