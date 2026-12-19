@@ -34,7 +34,7 @@ if HAS_OCR:
 # ========================================
 # CONFIG
 # ========================================
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")  # mettre le token via env: set GITHUB_TOKEN=ghp_xxx
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "3NhRhEh0GEpByydDCUjFiHNXgGQ")
 GITHUB_REPO = "EmpireDesPirates/wosb-marche"
 HEADERS_GH = {
     "Authorization": "Bearer " + GITHUB_TOKEN,
